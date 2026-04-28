@@ -1,4 +1,4 @@
-name: 'Flibbert Release'
+name: 'Deploy to Flibbert'
 description: 'Create a Flibbert release by uploading a compiled WASM binary to a Flibbert app'
 author: 'Flibbert'
 
