@@ -1,0 +1,45 @@
+name: 'Flibbert Release'
+description: 'Create a Flibbert release by uploading a compiled WASM binary to a Flibbert app'
+author: 'Flibbert'
+
+inputs:
+  api_url:
+    description: 'Flibbert API URL (e.g. https://api.flibbert.com)'
+    required: false
+    default: 'https://api.flibbert.com'
+  api_token:
+    description: 'Flibbert API JWT token (store as a GitHub secret)'
+    required: true
+  app_id:
+    description: 'The Flibbert App ID to create a release for'
+    required: true
+  binary_path:
+    description: 'Path to the compiled WASM binary file'
+    required: true
+  input_schema:
+    description: 'JSON Schema for the app input parameters (JSON string)'
+    required: false
+  input_ui_schema:
+    description: 'UI Schema for the app input parameters (JSON string)'
+    required: false
+  output_vega_spec:
+    description: 'Vega specification for visualizing app output (JSON string)'
+    required: false
+  env_schema:
+    description: 'JSON Schema for the app environment variables (JSON string)'
+    required: false
+  env_ui_schema:
+    description: 'UI Schema for the app environment variables (JSON string)'
+    required: false
+
+outputs:
+  release_id:
+    description: 'The ID of the created release'
+
+branding:
+  icon: 'upload-cloud'
+  color: 'blue'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

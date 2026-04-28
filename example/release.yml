@@ -1,0 +1,29 @@
+name: Release to Flibbert
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Example: build your WASM binary here
+      # - name: Build WASM
+      #   run: npm run build
+
+      - name: Publish Flibbert Release
+        uses: your-org/flibbert/.github/actions/flibbert-release@main
+        with:
+          api_url: 'https://api.flibbert.com'
+          api_token: ${{ secrets.FLIBBERT_API_TOKEN }}
+          app_id: ${{ secrets.FLIBBERT_APP_ID }}
+          binary_path: './dist/app.wasm'
+          # Optional: JSON schemas
+          # input_schema: '{"type":"object","properties":{"message":{"type":"string"}}}'
+          # env_schema: '{"type":"object","properties":{"LED_PIN":{"type":"number"}}}'
+
+      - name: Log release ID
+        run: echo "Created release ${{ steps.release.outputs.release_id }}"
